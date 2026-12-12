@@ -95,10 +95,17 @@
     });
 
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", function() {
-        navigator.serviceWorker.register("./sw.js");
-      });
+  window.addEventListener("load", async function() {
+    try {
+      const registration =
+        await navigator.serviceWorker.register("./sw.js");
+
+      await registration.update();
+    } catch (error) {
+      console.log("Ошибка обновления:", error);
     }
+  });
+}
   </script>
 
 </body>

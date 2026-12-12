@@ -1,31 +1,105 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Игра, в которой есть только точка.">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>Точка</title>
+
   <style>
-    * { box-sizing: border-box; }
-    html, body {
-      width: 100%; height: 100%; margin: 0; overflow: hidden;
-      background: #fff; touch-action: none;
+    * {
+      box-sizing: border-box;
     }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    #menu {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #fff;
+    }
+
+    h1 {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 8px;
+      margin-bottom: 45px;
+      color: #000;
+    }
+
+    #start {
+      width: 190px;
+      height: 55px;
+      border: 2px solid #000;
+      background: #fff;
+      color: #000;
+      font-size: 17px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      cursor: pointer;
+    }
+
+    #start:active {
+      background: #000;
+      color: #fff;
+    }
+
+    #game {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+    }
+
     #dot {
-      position: fixed; left: 50%; top: 50%;
-      width: 6px; height: 6px; background: #000;
-      border-radius: 50%; transform: translate(-50%, -50%);
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      background: #000;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
     }
   </style>
 </head>
+
 <body>
-  <div id="dot" aria-label="Точка"></div>
+
+  <div id="menu">
+    <h1>ТОЧКА</h1>
+    <button id="start">НАЧАТЬ</button>
+  </div>
+
+  <div id="game">
+    <div id="dot" aria-label="Точка"></div>
+  </div>
+
   <script>
+    document.getElementById("start").addEventListener("click", function() {
+      document.getElementById("menu").style.display = "none";
+      document.getElementById("game").style.display = "block";
+    });
+
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
+      window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./sw.js");
+      });
     }
   </script>
+
 </body>
 </html>

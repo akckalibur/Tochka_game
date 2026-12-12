@@ -1,0 +1,11 @@
+{
+  "name": "Точка",
+  "short_name": "Точка",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "description": "На экране только одна точка.",
+  "icons": []
+}
